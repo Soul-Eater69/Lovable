@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lovable — AI Web App Builder</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Favicon (inline SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH VIEWS
+     ═══════════════════════════════════════════════════════ -->
+
+<div id="auth-view" class="view active">
+  <div class="auth-container">
+    <div class="auth-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Lovable</span>
+    </div>
+    <p class="auth-subtitle">Build beautiful apps with AI</p>
+
+    <!-- Tab switcher -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab" data-tab="register">Sign Up</button>
+    </div>
+
+    <!-- Login form -->
+    <form id="login-form" class="auth-form active">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" required />
+      </div>
+      <div id="login-error" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Sign In</span>
+        <span class="btn-spinner hidden">⟳</span>
+      </button>
+    </form>
+
+    <!-- Register form -->
+    <form id="register-form" class="auth-form">
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input type="text" id="reg-username" placeholder="yourname" required minlength="3" />
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" placeholder="At least 8 chars" required minlength="8" />
+      </div>
+      <div id="register-error" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Create Account</span>
+        <span class="btn-spinner hidden">⟳</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DASHBOARD VIEW
+     ═══════════════════════════════════════════════════════ -->
+
+<div id="dashboard-view" class="view">
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Lovable</span>
+    </div>
+    <div class="header-right">
+      <span id="username-display" class="username-badge"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-hero">
+      <h1>What do you want to <span class="gradient-text">build today?</span></h1>
+      <p>Describe your app in plain English and watch it come to life.</p>
+    </div>
+
+    <!-- New project form -->
+    <div class="new-project-card">
+      <div class="new-project-prompt">
+        <textarea
+          id="new-project-input"
+          placeholder="e.g. A beautiful todo app with dark mode and local storage, or A landing page for a SaaS product with pricing tiers..."
+          rows="3"
+        ></textarea>
+        <div class="new-project-options">
+          <select id="new-project-framework">
+            <option value="html">HTML + CSS + JS</option>
+            <option value="react">React + Vite</option>
+          </select>
+          <button id="create-project-btn" class="btn btn-primary">
+            <span>✨ Generate App</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project grid -->
+    <div class="section-header">
+      <h2>Your Projects</h2>
+      <span id="project-count" class="badge"></span>
+    </div>
+    <div id="project-grid" class="project-grid">
+      <div id="projects-loading" class="loading-state">Loading projects...</div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     EDITOR VIEW
+     ═══════════════════════════════════════════════════════ -->
+
+<div id="editor-view" class="view">
+
+  <!-- Top bar -->
+  <div class="editor-topbar">
+    <div class="topbar-left">
+      <button id="back-to-dashboard" class="btn btn-ghost btn-icon" title="Back to dashboard">←</button>
+      <div class="project-breadcrumb">
+        <span class="logo-icon small">⚡</span>
+        <span id="editor-project-name" class="project-name-display">Untitled</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="preview-controls">
+        <button id="preview-toggle" class="btn btn-ghost btn-sm active" data-active="true">
+          Preview
+        </button>
+        <button id="code-toggle" class="btn btn-ghost btn-sm">
+          Code
+        </button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="export-btn" class="btn btn-outline btn-sm">
+        ↓ Export
+      </button>
+      <div class="ws-indicator" id="ws-indicator" title="WebSocket disconnected">
+        <span class="ws-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor layout: Chat | Code/Preview -->
+  <div class="editor-layout">
+
+    <!-- ── Left Panel: Chat ─────────────────────────────── -->
+    <div class="chat-panel" id="chat-panel">
+      <div class="chat-header">
+        <span class="panel-title">Chat</span>
+        <button class="btn btn-ghost btn-icon" id="clear-chat-btn" title="Clear chat">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-welcome">
+          <div class="welcome-icon">✨</div>
+          <p>Describe changes or features you want to add.<br />I'll update the code in real-time.</p>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-suggestions" id="chat-suggestions">
+          <button class="suggestion-chip" data-msg="Add a navigation bar with links">+ Nav bar</button>
+          <button class="suggestion-chip" data-msg="Make it mobile responsive">📱 Responsive</button>
+          <button class="suggestion-chip" data-msg="Add a dark mode toggle">🌙 Dark mode</button>
+          <button class="suggestion-chip" data-msg="Improve the design and typography">✨ Polish UI</button>
+        </div>
+        <div class="chat-input-row">
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            placeholder="Ask me to add features, fix bugs, or redesign..."
+            rows="1"
+          ></textarea>
+          <button id="send-btn" class="btn btn-primary btn-icon" title="Send (Ctrl+Enter)">
+            ↑
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Right Panel: Code + Preview ─────────────────── -->
+    <div class="main-panel">
+
+      <!-- File tree sidebar -->
+      <div class="file-sidebar" id="file-sidebar">
+        <div class="sidebar-header">
+          <span class="panel-title">Files</span>
+          <button class="btn btn-ghost btn-icon" id="new-file-btn" title="New file">+</button>
+        </div>
+        <div class="file-tree" id="file-tree">
+          <div class="loading-state">Loading files...</div>
+        </div>
+      </div>
+
+      <!-- Code editor pane -->
+      <div class="code-pane" id="code-pane">
+        <div class="editor-tabs" id="editor-tabs">
+          <!-- Tabs injected here -->
+        </div>
+        <div class="code-editor-container">
+          <div class="code-header">
+            <span id="open-file-name" class="file-name-label"></span>
+            <div class="code-actions">
+              <button id="save-file-btn" class="btn btn-ghost btn-sm hidden">Save</button>
+              <span id="lang-badge" class="lang-badge"></span>
+            </div>
+          </div>
+          <textarea
+            id="code-editor"
+            class="code-editor"
+            spellcheck="false"
+            placeholder="Select a file from the tree..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Preview pane -->
+      <div class="preview-pane" id="preview-pane" style="display:none">
+        <div class="preview-header">
+          <div class="preview-url-bar">
+            <span class="url-icon">🌐</span>
+            <span id="preview-url" class="url-text">about:blank</span>
+          </div>
+          <button id="refresh-preview-btn" class="btn btn-ghost btn-icon" title="Refresh preview">↺</button>
+        </div>
+        <div class="preview-frame-wrapper">
+          <iframe
+            id="preview-iframe"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock"
+            title="App Preview"
+          ></iframe>
+          <div class="preview-overlay" id="preview-overlay">
+            <div class="preview-building">
+              <div class="spinner"></div>
+              <p>Building preview...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     GLOBAL OVERLAYS
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- Toast notifications -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- New file modal -->
+<div id="new-file-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <h3>New File</h3>
+    <input type="text" id="new-file-path" placeholder="e.g. src/components/Button.jsx" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-new-file">Cancel</button>
+      <button class="btn btn-primary" id="confirm-new-file">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Socket.io client -->
+<script src="/socket.io/socket.io.js"></script>
+
+<!-- App JavaScript modules -->
+<script src="/js/api.js"></script>
+<script src="/js/filetree.js"></script>
+<script src="/js/editor.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>
